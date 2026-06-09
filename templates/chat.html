@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="manifest" href="{{ url_for('static', filename='style/manifest.json') }}">
+    <meta name="theme-color" content="#111111">
+    <link rel="stylesheet" href="{{url_for('static', filename='style/bootstrap.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename='style/bootstrap-icons.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/chat.css') }}">
+   
+    <title>Delta</title>
+</head>
+
+<body>
+
+    <!-- Botón toggle tema -->
+    <button id="toggleTheme" class="btn btn-sm position-fixed" style="top: 15px; right: 15px; z-index: 9999;">
+        <i class="bi bi-moon-fill" id="themeIcon"></i>
+    </button>
+
+    <button id="menuBtn" class="btn btn-dark position-fixed d-md-none" 
+        style="top: 15px; left: 15px; z-index: 9999;">
+    <i class="bi bi-list fs-4"></i>
+</button>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('busqueda') }}" class="sidebar-item"><i class="bi bi-search"></i> busqueda</a>
+                <a href="#" class="sidebar-item"><i class="bi bi-grid"></i> aplicaciones</a>
+                <a href="#" class="sidebar-item"><i class="bi bi-clock-history"></i> historial</a>
+                <a href="#" class="sidebar-item"><i class="bi bi-mic-fill"></i> voz</a>
+                <a href="{{url_for('projectos')}}" class="sidebar-item"><i class="bi bi-folder-plus"></i> projectos</a>
+                <a href="#" class="sidebar-item"><i class="bi bi-collection"></i> biblioteca</a>
+                <a href="{{ url_for('generador_ia') }}" class="sidebar-item"><i class="bi bi-image-fill"></i> generador ia</a>
+                <a href="#" class="sidebar-item"><i class="bi bi-binoculars"></i> investigacion avanzada</a>
+                <a href="{{ url_for('configuracion') }}" class="sidebar-item"><i class="bi bi-gear-fill"></i> configuracion</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-warning btn-fixed"><i class="bi bi-stars"></i> pasar a pro</button>
+            </div>
+        </div>
+
+        <!-- Área principal -->
+        <div class="main">
+            <div class="main-center">
+
+                <!-- Logo -->
+                <div class="logo">
+                    <i class="bi bi-caret-up-square fs-1"></i>
+                    <h1 class="m-0">DELTA</h1>
+                </div>
+
+                <!-- Subtítulo -->
+                <h2 class="subtitulo">habla rapido que no tengo todo el dia</h2>
+
+                <!-- Preview de imagen enviada -->
+                {% if imagen_preview %}
+                <div class="mensaje-usuario mb-2 d-flex justify-content-end">
+                    <img src="data:image/jpeg;base64,{{ imagen_preview }}"
+                         style="max-width: 260px; max-height: 260px; border-radius: 12px; border: 2px solid #444;">
+                </div>
+                {% endif %}
+
+                <!-- Respuesta del bot -->
+                {% if respuesta %}
+                {% if audio_b64 %}
+                <audio id="deltaAudio" src="data:audio/wav;base64,{{ audio_b64 }}" preload="auto"></audio>
+                {% endif %}
+                <div class="mensaje-bot">
+                    <img src="{{ url_for('static', filename='img/content.png') }}" class="avatar">
+                    <div class="burbuja">{{ respuesta }}</div>
+                    <button onclick="const a = document.getElementById('deltaAudio'); if(a) a.play();"
+                      class="btn btn-sm btn-dark ms-2 align-self-center">
+                     <i class="bi bi-volume-up-fill"></i>
+                    </button>
+                </div>
+                {% endif %}
+
+                <!-- Formulario -->
+                <form method="POST" enctype="multipart/form-data" class="w-100">
+                    <div class="input-group input-bar">
+
+                        <!-- Botón + con dropdown -->
+                        <div class="btn-group dropup" style="flex: 0 0 auto;">
+                            <button type="button" class="btn btn-dark" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-plus fs-4"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <label class="dropdown-item" style="cursor:pointer;">
+                                        <i class="bi bi-image-fill"></i> subir imagen
+                                        <input type="file" name="imagen" id="inputImagen"
+                                               accept="image/*" style="display:none;"
+                                               onchange="mostrarNombreImagen(this)">
+                                    </label>
+                                </li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-text"></i> subir archivo</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-folder-plus"></i> subir projecto</a></li>
+                            </ul>
+                        </div>
+
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Escribe algo..."
+                               name="mensaje"
+                               id="inputMensaje"
+                               style="flex: 1 1 auto; min-width: 0;">
+
+                        <button class="btn btn-dark" type="submit" style="flex: 0 0 auto;">
+                            <i class="bi bi-send fs-3"></i>
+                        </button>
+
+                    </div>
+
+                    <!-- Nombre de imagen seleccionada -->
+                    <div id="imagenSeleccionada" class="mt-1 ms-1" style="font-size: 0.8rem; color: #888; display:none;">
+                        <i class="bi bi-image"></i> <span id="nombreImagen"></span>
+                        <button type="button" onclick="limpiarImagen()" class="btn btn-sm btn-link p-0 ms-1" style="color:#888;">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+        // ── Tema ────────────────────────────────────────────────────────────────
+        const toggle = document.getElementById('toggleTheme');
+        const icon = document.getElementById('themeIcon');
+        const temas = ['light', 'dark', 'sepia'];
+        const iconos = {
+            light: 'bi bi-sun-fill',
+            dark: 'bi bi-moon-fill',
+            sepia: 'bi bi-book-fill'
+        };
+
+        let temaActual = localStorage.getItem('theme') || 'dark';
+
+        function aplicarTema(tema) {
+            document.body.classList.remove('dark', 'sepia');
+            if (tema !== 'light') document.body.classList.add(tema);
+            icon.className = iconos[tema];
+            localStorage.setItem('theme', tema);
+            temaActual = tema;
+        }
+
+        aplicarTema(temaActual);
+
+        toggle.addEventListener('click', () => {
+            const siguiente = temas[(temas.indexOf(temaActual) + 1) % temas.length];
+            aplicarTema(siguiente);
+        });
+
+        // ── Imagen seleccionada ─────────────────────────────────────────────────
+        function mostrarNombreImagen(input) {
+            if (input.files && input.files[0]) {
+                document.getElementById('nombreImagen').textContent = input.files[0].name;
+                document.getElementById('imagenSeleccionada').style.display = 'block';
+                document.getElementById('inputMensaje').placeholder = 'Imagen lista para enviar...';
+            }
+        }
+
+        function limpiarImagen() {
+            document.getElementById('inputImagen').value = '';
+            document.getElementById('imagenSeleccionada').style.display = 'none';
+            document.getElementById('inputMensaje').placeholder = 'Escribe algo...';
+        }
+        // ── Menú hamburguesa ────────────────────────────────
+// ── Menú hamburguesa ────────────────────────────────
+document.getElementById('menuBtn').addEventListener('click', () => {
+    const sidebar = document.querySelector('.sidebar')
+    sidebar.classList.toggle('abierto')
+})
+    </script>
+
+    {% if audio_b64 %}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('deltaAudio');
+            if (audio) {
+                audio.play().catch(e => console.log('No se pudo reproducir:', e));
+            }
+        });
+    </script>
+    {% endif %}
+
+
+    <script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register(
+        "{{ url_for('static', filename='js/service-worker.js') }}"
+    );
+}
+</script>
+
+</body>
+</html>

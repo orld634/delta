@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="{{url_for('static', filename='style/bootstrap.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='style/bootstrap-icons.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/busqueda.css') }}">
+    <title>Busqueda - Delta</title>
+</head>
+
+<body>
+
+    <button id="toggleTheme" class="btn btn-sm position-fixed" style="top: 15px; right: 15px; z-index: 9999;">
+        <i class="bi bi-moon-fill" id="themeIcon"></i>
+    </button>
+
+    <button id="menuBtn" class="btn btn-dark position-fixed d-md-none" 
+        style="top: 15px; left: 15px; z-index: 9999;">
+    <i class="bi bi-list fs-4"></i>
+</button>
+
+    <div class="layout">
+
+        <div class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('busqueda') }}" class="sidebar-item active"><i class="bi bi-search"></i> busqueda</a>
+                <a href="{{ url_for('delta') }}" class="sidebar-item"><i class="bi bi-chat-dots-fill"></i> chat</a>
+                <a href="#" class="sidebar-item"><i class="bi bi-grid"></i> aplicaciones</a>
+                <a href="#" class="sidebar-item"><i class="bi bi-clock-history"></i> historial</a>
+                <a href="#" class="sidebar-item"><i class="bi bi-mic-fill"></i> voz</a>
+                <a href="#" class="sidebar-item"><i class="bi bi-folder-plus"></i> projectos</a>
+                <a href="#" class="sidebar-item"><i class="bi bi-collection"></i> biblioteca</a>
+                <a href="{{ url_for('generador_ia') }}" class="sidebar-item"><i class="bi bi-image-fill"></i> generador ia</a>
+                <a href="#" class="sidebar-item"><i class="bi bi-binoculars"></i> investigacion avanzada</a>
+                <a href="{{ url_for('configuracion') }}" class="sidebar-item"><i class="bi bi-gear-fill"></i> configuracion</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-warning btn-fixed"><i class="bi bi-stars"></i> pasar a pro</button>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="main-center">
+                <div class="logo">
+                    <i class="bi bi-search fs-1"></i>
+                    <h1 class="m-0">BUSQUEDA</h1>
+                </div>
+                <h2 class="subtitulo">busca rapido que no tengo todo el dia</h2>
+
+                <form class="w-100" style="max-width: 500px;">
+                    <div class="input-group input-bar">
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Escribe lo que buscas..."
+                               name="query"
+                               style="flex: 1 1 auto; min-width: 0;">
+
+                        <button class="btn btn-dark" type="submit" style="flex: 0 0 auto;">
+                            <i class="bi bi-search fs-4"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+        const toggle = document.getElementById('toggleTheme');
+        const icon = document.getElementById('themeIcon');
+        const temas = ['light', 'dark', 'sepia'];
+        const iconos = {
+            light: 'bi bi-sun-fill',
+            dark: 'bi bi-moon-fill',
+            sepia: 'bi bi-book-fill'
+        };
+
+        let temaActual = localStorage.getItem('theme') || 'dark';
+
+        function aplicarTema(tema) {
+            document.body.classList.remove('dark', 'sepia');
+            if (tema !== 'light') document.body.classList.add(tema);
+            icon.className = iconos[tema];
+            localStorage.setItem('theme', tema);
+            temaActual = tema;
+        }
+
+        aplicarTema(temaActual);
+
+        toggle.addEventListener('click', () => {
+            const siguiente = temas[(temas.indexOf(temaActual) + 1) % temas.length];
+            aplicarTema(siguiente);
+        });
+        
+        document.getElementById('menuBtn').addEventListener('click', () => {
+    const sidebar = document.querySelector('.sidebar')
+    sidebar.classList.toggle('abierto')
+})
+    </script>
+
+</body>
+</html>

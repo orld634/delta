@@ -1,0 +1,269 @@
+h1{
+    font-size: 30px;
+    position: fixed !important;
+    left: 34rem;
+    font-family:Georgia, 'Times New Roman', Times, serif ;
+
+}
+
+
+#personal {
+    font-size: 5rem !important;
+    margin-left: 5rem;
+    margin-top:5px;
+    
+}
+
+#grupal {
+    font-size: 5rem !important;
+    margin-left: 5rem;
+    margin-top: 5px;
+    
+}
+
+
+
+#empresarial {
+    font-size: 5rem !important;
+    margin-left: 5rem;
+    
+}
+
+
+
+
+
+
+
+#cartas{
+    margin-left: 9rem;
+}
+
+
+.card{
+    width: 15rem;
+    margin-top: -29rem;
+    margin-left: 5rem;
+    background-color:rgba(127, 255, 212, 0.616);
+    height: 19rem;
+
+
+}
+
+
+
+
+
+.card-title{
+    font-size: 20px;
+}
+
+.card-subtitle{
+    font-size: 15px;
+}
+
+.form{
+    position: fixed !important;
+    
+}
+
+.input-group{
+    width: 38rem;
+    margin-top: -40rem;
+    left:34rem;
+}
+
+body{
+    background-color:black;
+}
+
+
+
+h1{
+    color:chocolate;
+    margin-left: 12rem;
+}
+
+
+
+.sidebar {
+    width: 270px;
+    min-width: 270px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 0 20px 0;
+    border-right: 1px solid #2a2a2a;
+}
+
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 10px;
+}
+
+
+.sidebar a{
+    text-decoration: none;
+}
+
+.sidebar-item {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s;
+}
+
+
+.sidebar-footer {
+    padding: 0 10px;
+}
+
+
+.sidebar {
+    background-color: #f5f5f5;
+}
+
+.sidebar-item {
+    color: #1a1a1a;
+}
+
+.sidebar-item:hover {
+    background-color: #e8e8e8;
+    color: #000;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================
+   
+/* ── botón toggle ── */
+#toggleTheme {
+    background-color: transparent;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    border: 1px solid #aaa;
+    color: #555;
+}
+
+/* ── tema oscuro ── */
+body.dark {
+    background-color: #0d0d0d;
+    color: #e0e0e0;
+}
+
+body.dark #toggleTheme {
+    border: 1px solid #555;
+    color: #aaa;
+}
+
+/* ── tema sepia ── */
+body.sepia {
+    background-color: #f4ecd8;
+    color: #3b2f1e;
+}
+
+body.sepia #toggleTheme {
+    border: 1px solid #a07850;
+    color: #7a5c38;
+}
+
+
+/* ============================================
+   RESPONSIVE MÓVIL
+   ============================================ */
+@media (max-width: 768px) {
+
+    /* oculta el sidebar */
+    .sidebar {
+        display: none;
+    }
+
+      .sidebar.abierto {
+        display: flex !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 999;
+        height: 100vh;
+        width: 270px;
+    }
+
+
+    /* título arriba */
+    h1 {
+        position: static !important;
+        left: auto;
+        font-size: 1.5rem;
+        margin-left: 1rem;
+        margin-top: 1rem;
+    }
+
+    /* formulario ocupa todo el ancho */
+    .form {
+        position: static !important;
+        width: 100%;
+        padding: 10px;
+    }
+
+    .input-group {
+        width: 100%;
+        margin-top: 0;
+        left: auto;
+    }
+
+    /* cartas en columna */
+    #cartas {
+        flex-direction: column;
+        align-items: center;
+        margin-left: 0;
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .card {
+        width: 90%;
+        margin-top: 0;
+        margin-left: 0;
+        height: auto;
+    }
+
+    #personal, #grupal, #empresarial {
+        font-size: 3rem !important;
+        margin-left: 1rem;
+        margin-top: 10px;
+    }
+
+    /* botón toggle reposicionado */
+    #toggleTheme {
+        top: 10px !important;
+        right: 10px !important;
+    }
+}

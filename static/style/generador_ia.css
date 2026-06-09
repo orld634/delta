@@ -1,0 +1,352 @@
+/* ============================================
+   RESET Y BASE
+   ============================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ============================================
+   LAYOUT PRINCIPAL
+   ============================================ */
+.layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+.sidebar {
+    width: 270px;
+    min-width: 270px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 0 20px 0;
+    border-right: 1px solid #2a2a2a;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 10px;
+}
+
+.sidebar-item {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s;
+}
+
+.sidebar-footer {
+    padding: 0 10px;
+}
+
+.btn-fixed {
+    width: 100%;
+}
+
+/* ============================================
+   ÁREA PRINCIPAL
+   ============================================ */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+}
+
+.main-center {
+    width: 100%;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.subtitulo {
+    text-align: center;
+    font-size: 1.3rem;
+}
+
+/* Input bar */
+.input-bar {
+    width: 100%;
+}
+
+/* Burbuja respuesta */
+.mensaje-bot {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.burbuja {
+    padding: 12px 16px;
+    border-radius: 15px;
+    max-width: 500px;
+    line-height: 1.5;
+}
+
+/* ============================================
+   BOTÓN TOGGLE TEMA
+   ============================================ */
+#toggleTheme {
+    background-color: transparent;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+
+/* ============================================
+   TEMA CLARO (default)
+   ============================================ */
+body {
+    background-color: #ffffff;
+    color: #1a1a1a;
+}
+
+.sidebar {
+    background-color: #f5f5f5;
+}
+
+.sidebar-item {
+    color: #1a1a1a;
+}
+
+.sidebar-item:hover {
+    background-color: #e8e8e8;
+    color: #000;
+}
+
+.form-control {
+    background-color: #ffffff !important;
+    border-color: #ccc !important;
+    color: #1a1a1a !important;
+}
+
+.form-control::placeholder { color: #aaa !important; }
+
+.form-control:focus {
+    background-color: #ffffff !important;
+    border-color: #888 !important;
+    box-shadow: none !important;
+}
+
+.btn-outline-secondary {
+    border-color: #ccc !important;
+    color: #1a1a1a !important;
+}
+
+.burbuja {
+    background: #e8e8e8;
+    color: #1a1a1a;
+}
+
+#toggleTheme {
+    border: 1px solid #aaa;
+    color: #555;
+}
+
+
+/* ============================================
+   TEMA OSCURO
+   ============================================ */
+body.dark {
+    background-color: #0d0d0d;
+    color: #e0e0e0;
+}
+
+body.dark .sidebar {
+    background-color: #111111;
+    border-right-color: #2a2a2a;
+}
+
+body.dark .sidebar-item {
+    color: #e0e0e0;
+}
+
+body.dark .sidebar-item:hover {
+    background-color: #1e1e1e;
+    color: #fff;
+}
+
+body.dark .form-control {
+    background-color: #1a1a1a !important;
+    border-color: #2a2a2a !important;
+    color: #e0e0e0 !important;
+}
+
+body.dark .form-control::placeholder { color: #555 !important; }
+
+body.dark .form-control:focus {
+    background-color: #1a1a1a !important;
+    border-color: #444 !important;
+    box-shadow: none !important;
+}
+
+body.dark .burbuja {
+    background: #2d2d2d;
+    color: #fff;
+}
+
+body.dark #toggleTheme {
+    border: 1px solid #555;
+    color: #aaa;
+}
+
+
+/* ============================================
+   TEMA SEPIA
+   ============================================ */
+body.sepia {
+    background-color: #f4ecd8;
+    color: #3b2f1e;
+}
+
+body.sepia .sidebar {
+    background-color: #ede0c4;
+    border-right-color: #c8b89a;
+}
+
+body.sepia .sidebar-item {
+    color: #3b2f1e;
+}
+
+body.sepia .sidebar-item:hover {
+    background-color: #e0d0b0;
+}
+
+body.sepia .form-control {
+    background-color: #fdf6e3 !important;
+    border-color: #c8b89a !important;
+    color: #3b2f1e !important;
+}
+
+body.sepia .form-control::placeholder { color: #a89070 !important; }
+
+body.sepia .form-control:focus {
+    background-color: #fdf6e3 !important;
+    border-color: #a07850 !important;
+    box-shadow: none !important;
+}
+
+body.sepia .burbuja {
+    background: #e8d8b8;
+    color: #3b2f1e;
+}
+
+body.sepia #toggleTheme {
+    border: 1px solid #a07850;
+    color: #7a5c38;
+}
+
+
+/* ============================================
+   RESPONSIVE MÓVIL
+   ============================================ */
+@media (max-width: 768px) {
+
+    /* oculta el sidebar */
+    .sidebar {
+        display: none;
+    }
+
+      .sidebar.abierto {
+        display: flex !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 999;
+        height: 100vh;
+        width: 270px;
+    }
+
+
+    /* main ocupa toda la pantalla */
+    .main {
+        width: 100%;
+        padding: 15px 10px;
+    }
+
+    .main-center {
+        max-width: 100%;
+        gap: 16px;
+    }
+
+    /* título más pequeño */
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+
+    .logo .fs-1 {
+        font-size: 1.5rem !important;
+    }
+
+    .subtitulo {
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+    /* formulario ocupa todo el ancho */
+    .w-100 {
+        max-width: 100% !important;
+    }
+
+    /* textarea más compacto */
+    textarea.form-control {
+         height: 80px;
+        font-size: 0.9rem;
+    }
+
+    /* botón generar completo */
+    .btn-dark {
+        width: 100%;
+    }
+
+    /* botón toggle reposicionado */
+    #toggleTheme {
+        top: 10px !important;
+        right: 10px !important;
+    }
+}

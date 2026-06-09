@@ -1,0 +1,30 @@
+{
+  "name": "Delta AI",
+  "short_name": "Delta",
+  "start_url": "/chatbot",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/static/img/icon-192.png",
+      "sizes": "1254x1254",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/img/icon-512.png",
+      "sizes": "1254x1254",
+      "type": "image/png"
+    }
+  ],
+
+  "screenshots": [
+    {
+        "src": "/static/img/screenshot.png",
+        "sizes": "1280x720",
+        "type": "image/png",
+        "form_factor": "wide"
+    }
+]
+}
